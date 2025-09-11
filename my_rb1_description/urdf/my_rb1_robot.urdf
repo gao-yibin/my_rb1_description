@@ -1,0 +1,175 @@
+<?xml version="1.0" ?>
+<robot name="rb1_robot">
+
+    <!-- Base footprint link -->
+    <link name="base_footprint">
+    </link>
+
+    <!-- Joint connecting base_link and base_footprint -->
+    <joint name="base_link_plate_joint" type="fixed">
+        <origin rpy = "0 0 0" xyz = "0 0 0.15" />
+        <parent link = "base_footprint" />
+        <child link = "base_link" />
+    </joint>
+
+    <!-- Base link -->
+    <link name="base_link">
+        <visual>
+            <geometry>
+                <cylinder length = "0.3" radius = "0.25" />
+            </geometry>
+            <material name="blue">
+                <color rgba="0 0 1 0.5"/>
+            </material>
+        </visual>
+        <collision>
+            <geometry>
+                <cylinder length = "0.3" radius = "0.25" />
+            </geometry>
+        </collision>
+        <inertial>
+            <mass value="20" />
+            <origin xyz="0 0 0.15" rpy="0 0 0" />
+            <inertia ixx="0.4624999999999999" ixy="0" ixz="0" iyy="0.4624999999999999" iyz="0" izz="0.625" />
+        </inertial>
+    </link>
+
+    <!-- Joint connecting base_link and left_wheel -->
+    <joint name="base_link_left_wheel_joint" type="continuous">
+        <axis rpy = "0 0 0" xyz = "0 1 0" />
+        <origin rpy = "0 0 0" xyz = "0 0.2 -0.15" />
+        <parent link = "base_link" />
+        <child link = "left_wheel" />
+    </joint>
+
+    <!-- Left wheel link -->
+    <link name="left_wheel">
+        <inertial>
+            <mass value="2" />
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <inertia ixx="0.0004625" ixy="0" ixz="0" iyy="0.0004625" iyz="0" izz="0.000625" />
+        </inertial>
+        <visual>
+            <origin rpy = "1.5707 0 0" xyz = "0 0.015 0" />
+            <geometry>
+                <cylinder length = "0.03" radius = "0.025" />
+            </geometry>
+            <material name="red">
+                <color rgba="1 0 0 1"/>
+            </material>
+        </visual>
+        <collision>
+            <origin rpy = "1.5707 0 0" xyz = "0 0.015 0" />
+            <geometry>
+                <cylinder length = "0.03" radius = "0.025" />
+            </geometry>
+        </collision>
+    </link>
+
+    <!-- Joint connecting base_link and right_wheel -->
+    <joint name="base_link_right_wheel_joint" type="continuous">
+        <axis rpy = "0 0 0" xyz = "0 1 0" />
+        <origin rpy = "0 0 0" xyz = "0 -0.2 -0.15" />
+        <parent link = "base_link" />
+        <child link = "right_wheel" />
+    </joint>
+
+    <!-- Right wheel link -->
+    <link name="right_wheel">
+        <inertial>
+            <mass value="2" />
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <inertia ixx="0.0004625" ixy="0" ixz="0" iyy="0.0004625" iyz="0" izz="0.000625" />
+        </inertial>
+        <visual>
+            <origin rpy = "1.5707 0 0" xyz = "0 -0.015 0" />
+            <geometry>
+                <cylinder length = "0.03" radius = "0.025" />
+            </geometry>
+            <material name="red">
+                <color rgba="1 0 0 1"/>
+            </material>
+        </visual>
+        <collision>
+            <origin rpy = "1.5707 0 0" xyz = "0 -0.015 0" />
+            <geometry>
+                <cylinder length = "0.03" radius = "0.025" />
+            </geometry>
+        </collision>
+    </link>
+
+    <!-- Joint connecting base_link and front_caster -->
+    <joint name="base_link_front_caster_joint" type="fixed">
+        <origin rpy = "0 0 0" xyz = "0.1 0 -0.15" />
+        <parent link = "base_link" />
+        <child link = "front_caster" />
+    </joint>
+
+    <!-- Front caster -->
+    <link name="front_caster">
+        <visual>
+            <origin rpy = "0 0 0" xyz = "0 0 0" />
+            <geometry>
+                <sphere radius = "0.025" />
+            </geometry>
+            <material name="gray">
+                <color rgba="0.40 0.40 0.40 1"/>
+            </material>
+        </visual>
+        <collision>
+            <origin rpy = "0 0 0" xyz = "0 0 0" />
+            <geometry>
+                <sphere radius = "0.025" />
+            </geometry>
+        </collision>
+        <inertial>
+            <mass value="0.4" />
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001" />
+        </inertial>
+    </link>
+
+    <!-- Joint connecting base_link and back_caster -->
+    <joint name="base_link_back_caster_joint" type="fixed">
+        <origin rpy = "0 0 0" xyz = "-0.1 0 -0.15" />
+        <parent link = "base_link" />
+        <child link = "back_caster" />
+    </joint>
+
+    <!-- Back caster -->
+    <link name="back_caster">
+        <visual>
+            <origin rpy = "0 0 0" xyz = "0 0 0" />
+            <geometry>
+                <sphere radius = "0.025" />
+            </geometry>
+            <material name="gray">
+                <color rgba="0.40 0.40 0.40 1"/>
+            </material>
+        </visual>
+        <collision>
+            <origin rpy = "0 0 0" xyz = "0 0 0" />
+            <geometry>
+                <sphere radius = "0.025" />
+            </geometry>
+        </collision>
+        <inertial>
+            <mass value="0.4" />
+            <origin xyz = "0 0 0" rpy = "0 0 0" />
+            <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001" />
+        </inertial>
+    </link>
+
+    <!-- Joint connecting base_link and front_laser -->
+    <joint name="base_link_front_laser_joint" type="fixed">
+        <origin rpy = "3.1415926 0 0" xyz = "0.25 0.0 0.075" />
+        <parent link = "base_link" />
+        <child link = "front_laser" />
+    </joint>
+
+    <!-- Link representing the front laser scanner -->
+    <!--For this robot, the laser is not visible, so we won't define a body for it. -->
+    <link name="front_laser">
+    </link>
+
+</robot>
