@@ -1,0 +1,35 @@
+[1.854s] Invoking command in '/home/user/ros2_ws/src/my_rb1_robot/my_rb1_description': PYTHONPATH=/home/user/ros2_ws/src/my_rb1_robot/build/my_rb1_description/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/user/ros2_ws/src/my_rb1_robot/install/my_rb1_description/lib/python3.10/site-packages:${PYTHONPATH} _=/usr/bin/env /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/my_rb1_description build --build-base /home/user/ros2_ws/src/my_rb1_robot/build/my_rb1_description/build install --record /home/user/ros2_ws/src/my_rb1_robot/build/my_rb1_description/install.log --single-version-externally-managed install_data
+[2.176s] /usr/local/lib/python3.10/dist-packages/setuptools/_distutils/dist.py:289: UserWarning: Unknown distribution option: 'tests_require'
+[2.176s]   warnings.warn(msg)
+[2.353s] running egg_info
+[2.393s] creating ../build/my_rb1_description/my_rb1_description.egg-info
+[2.394s] writing ../build/my_rb1_description/my_rb1_description.egg-info/PKG-INFO
+[2.394s] writing dependency_links to ../build/my_rb1_description/my_rb1_description.egg-info/dependency_links.txt
+[2.395s] writing requirements to ../build/my_rb1_description/my_rb1_description.egg-info/requires.txt
+[2.395s] writing top-level names to ../build/my_rb1_description/my_rb1_description.egg-info/top_level.txt
+[2.395s] writing manifest file '../build/my_rb1_description/my_rb1_description.egg-info/SOURCES.txt'
+[2.459s] reading manifest file '../build/my_rb1_description/my_rb1_description.egg-info/SOURCES.txt'
+[2.462s] writing manifest file '../build/my_rb1_description/my_rb1_description.egg-info/SOURCES.txt'
+[2.462s] running build
+[2.462s] running build_py
+[2.463s] creating /home/user/ros2_ws/src/my_rb1_robot/build/my_rb1_description/build/lib/my_rb1_description
+[2.463s] copying my_rb1_description/__init__.py -> /home/user/ros2_ws/src/my_rb1_robot/build/my_rb1_description/build/lib/my_rb1_description
+[2.463s] running install
+[2.471s] running install_lib
+[2.511s] creating /home/user/ros2_ws/src/my_rb1_robot/install/my_rb1_description/lib/python3.10/site-packages/my_rb1_description
+[2.511s] copying /home/user/ros2_ws/src/my_rb1_robot/build/my_rb1_description/build/lib/my_rb1_description/__init__.py -> /home/user/ros2_ws/src/my_rb1_robot/install/my_rb1_description/lib/python3.10/site-packages/my_rb1_description
+[2.512s] byte-compiling /home/user/ros2_ws/src/my_rb1_robot/install/my_rb1_description/lib/python3.10/site-packages/my_rb1_description/__init__.py to __init__.cpython-310.pyc
+[2.512s] running install_data
+[2.513s] creating /home/user/ros2_ws/src/my_rb1_robot/install/my_rb1_description/share/ament_index/resource_index/packages
+[2.513s] copying resource/my_rb1_description -> /home/user/ros2_ws/src/my_rb1_robot/install/my_rb1_description/share/ament_index/resource_index/packages
+[2.513s] copying package.xml -> /home/user/ros2_ws/src/my_rb1_robot/install/my_rb1_description/share/my_rb1_description
+[2.514s] creating /home/user/ros2_ws/src/my_rb1_robot/install/my_rb1_description/share/my_rb1_description/urdf
+[2.514s] copying urdf/my_rb1_robot.urdf -> /home/user/ros2_ws/src/my_rb1_robot/install/my_rb1_description/share/my_rb1_description/urdf
+[2.515s] creating /home/user/ros2_ws/src/my_rb1_robot/install/my_rb1_description/share/my_rb1_description/rviz
+[2.515s] creating /home/user/ros2_ws/src/my_rb1_robot/install/my_rb1_description/share/my_rb1_description/launch
+[2.515s] copying launch/display.launch.py -> /home/user/ros2_ws/src/my_rb1_robot/install/my_rb1_description/share/my_rb1_description/launch
+[2.515s] running install_egg_info
+[2.544s] Copying ../build/my_rb1_description/my_rb1_description.egg-info to /home/user/ros2_ws/src/my_rb1_robot/install/my_rb1_description/lib/python3.10/site-packages/my_rb1_description-0.0.0-py3.10.egg-info
+[2.546s] running install_scripts
+[2.948s] writing list of installed files to '/home/user/ros2_ws/src/my_rb1_robot/build/my_rb1_description/install.log'
+[2.996s] Invoked command in '/home/user/ros2_ws/src/my_rb1_robot/my_rb1_description' returned '0': PYTHONPATH=/home/user/ros2_ws/src/my_rb1_robot/build/my_rb1_description/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/user/ros2_ws/src/my_rb1_robot/install/my_rb1_description/lib/python3.10/site-packages:${PYTHONPATH} _=/usr/bin/env /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/my_rb1_description build --build-base /home/user/ros2_ws/src/my_rb1_robot/build/my_rb1_description/build install --record /home/user/ros2_ws/src/my_rb1_robot/build/my_rb1_description/install.log --single-version-externally-managed install_data
