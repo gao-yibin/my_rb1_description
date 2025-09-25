@@ -12,9 +12,11 @@ class Rotation:
     def __init__(self):
         self.move_rotation = Twist()
         self.rate = rospy.Rate(50)
+
         self.current_angular_velocity = 0.0
-        self.target_angular_velocity = 0.5
-        self.alpha = 0.005
+        self.target_angular_velocity = 1.5
+        self.alpha = 0.08
+
         self.pub = rospy.Publisher('/cmd_vel', Twist, queue_size=1)
         self.sub = rospy.Subscriber('/odom', Odometry, self.odom_callback)
         self.ser = rospy.Service('/rotate_robot', Rotate , self.service_callback) # create the Service called rotate_robot with the defined callback
@@ -23,6 +25,14 @@ class Rotation:
         rospy.loginfo("Service rotate_robot Requested")
         self.rotation_degrees = request.degrees
         self.rotation_angle = m.radians(self.rotation_degrees)
+        
+        # Rotation angle normalization
+        if self.rotation_angle > m.pi: 
+            self.rotation_angle = self.rotation_angle - 2*m.pi
+        elif self.rotation_angle < -m.pi: 
+            self.rotation_angle = self.rotation_angle + 2*m.pi
+        else: 
+            pass
         
         self.rotation()
 
@@ -55,37 +65,29 @@ class Rotation:
         else: 
             pass
         
-        if self.rotation_angle > 0: 
-            if self.rotation_angle <= m.pi: 
-                self.set_angular_velocity = self.target_angular_velocity
-                rospy.loginfo("Turn left")
-            else: 
-                self.set_angular_velocity = -self.target_angular_velocity
-                rospy.loginfo("Turn right")
-        elif self.rotation_angle < 0: 
-            if self.rotation_angle >= -m.pi: 
-                self.set_angular_velocity = -self.target_angular_velocity
-                rospy.loginfo("Turn right")
-            else: 
-                self.set_angular_velocity = self.target_angular_velocity
-                rospy.loginfo("Turn left")
+        if self.rotation_angle >= 0: 
+            self.set_angular_velocity = self.target_angular_velocity
+            rospy.loginfo("Turn left")
+        else: 
+            self.set_angular_velocity = -self.target_angular_velocity
+            rospy.loginfo("Turn right")
     
         # When the direction is not correct
         while not rospy.is_shutdown():
             self.current_angle_diff = self.current_orientation_yaw - self.turning_dirc_angle
             if abs(self.current_angle_diff) > m.pi: 
                 self.current_angle_diff = 2*m.pi - abs(self.current_angle_diff)
-            rospy.loginfo(f"Current: {self.current_orientation_yaw} and distance: {self.current_angle_diff}")
+            rospy.loginfo(f"Current: {self.current_orientation_yaw}; distance: {self.current_angle_diff}; velocity: {self.move_rotation.angular.z}")
             
-            if abs(self.current_angle_diff) < 0.3 * abs(self.rotation_angle): 
-                self.set_angular_velocity = 0
-                self.alpha = 0.0083
+            if abs(self.current_angle_diff) < 0.8: #0.2 * abs(self.rotation_angle): 
+                self.set_angular_velocity = 0.2 * self.set_angular_velocity/abs(self.set_angular_velocity)
+                self.alpha = 0.06
 
             if abs(self.current_angle_diff) < 5e-3: 
                 rospy.loginfo("Target direction reached")
                 self.move_rotation.angular.z = 0
                 self.current_angular_velocity = 0.0
-                self.alpha = 0.005
+                self.alpha = 0.05
                 self.pub.publish(self.move_rotation)
                 self.rate.sleep()
                 self.rotation_angle = 0
